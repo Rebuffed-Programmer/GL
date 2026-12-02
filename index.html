@@ -3919,7 +3919,7 @@ window.onload = () => {
     }
 })();
 </script>
-    <!-- =====================================================================
+<!-- =====================================================================
      RODAPÉ COM COPYRIGHT + MODAL DE TERMOS E CONDIÇÕES
      ===================================================================== -->
 <style>
@@ -3960,13 +3960,20 @@ window.onload = () => {
   .vc-modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.78);
-    backdrop-filter: blur(6px);
+    background: rgba(0, 0, 0, 0.82);
     display: none;
     align-items: center;
     justify-content: center;
     padding: 18px;
     z-index: 100000;
+  }
+
+  @supports ((backdrop-filter: blur(6px)) or (-webkit-backdrop-filter: blur(6px))) {
+    .vc-modal-backdrop {
+      background: rgba(0, 0, 0, 0.72);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+    }
   }
 
   .vc-modal-backdrop.is-open {
@@ -3976,6 +3983,7 @@ window.onload = () => {
   .vc-modal-box {
     width: 100%;
     max-width: 640px;
+    max-height: 82vh;
     max-height: 82dvh;
     background: #111815;
     color: #f4f8f5;
@@ -4016,6 +4024,7 @@ window.onload = () => {
   .vc-modal-body {
     padding: 18px 20px;
     overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
     font-size: 13px;
     line-height: 1.6;
     color: #c8d5cd;
@@ -4029,6 +4038,10 @@ window.onload = () => {
 
   .vc-modal-body h4:first-child {
     margin-top: 0;
+  }
+
+  .vc-modal-body p {
+    margin: 0 0 10px;
   }
 
   .vc-modal-footer {
@@ -4052,7 +4065,7 @@ window.onload = () => {
 
 <footer class="vc-footer">
   <div class="vc-footer-inner">
-    <span>Copyright © Gabriel S.  · Visual Corporation</span>
+    <span>Copyright © Gabriel S. · Visual Corporation</span>
     <button type="button" class="vc-terms-link" id="openVcTerms">Termos e condições</button>
   </div>
 </footer>
@@ -4065,14 +4078,23 @@ window.onload = () => {
     </div>
 
     <div class="vc-modal-body">
-      <h4>Copyright e propriedade intelectual</h4>
-      <p>Copyright © Gabriel S. . Todos os direitos reservados. O código-fonte, layout, identidade visual, estrutura e ferramentas desenvolvidas para este projeto e para as iniciativas da Visual Corporation são protegidos pela legislação de direitos autorais. É proibida a cópia, redistribuição, engenharia reversa ou reutilização não autorizada do software e da interface.</p>
+      <h4>Copyright, DRM e propriedade intelectual</h4>
+      <p>Copyright © Gabriel S. Todos os direitos reservados. O código-fonte, scripts, sistemas, mecanismos de proteção ou controle de acesso (incluindo eventuais medidas de DRM), layout, identidade visual, estrutura, ferramentas e conteúdos ou adaptações refeitas e assinadas com copyright próprio são protegidos pela legislação de direitos autorais e de propriedade intelectual aplicável. Nenhum terceiro pode usar, copiar, reproduzir, modificar, adaptar, redistribuir, burlar ou contornar proteções/DRM, fazer engenharia reversa ou aproveitar qualquer código, recurso, função ou elemento do aplicativo sem autorização prévia, expressa e por escrito nos termos da lei.</p>
 
       <h4>Ecossistema de apps, jogos e lojas</h4>
-      <p>Este ambiente faz parte do conjunto de projetos da Visual Corporation (abrangendo aplicativos, jogos, lojas e iniciativas como Plus+ / GL+, Game+ e Visual National). Cada módulo pode ter regras próprias de disponibilidade, navegação, compras ou uso.</p>
+      <p>Este ambiente faz parte do conjunto de projetos da Visual Corporation (abrangendo aplicativos, jogos, lojas e iniciativas como Plus+ / GL+, Game+ e Visual National). Cada módulo, versão ou domínio pode ter regras próprias de disponibilidade, navegação, reprodução, compras ou uso.</p>
 
-      <h4>Conteúdos de terceiros e uso responsável</h4>
-      <p>O copyright aqui indicado refere-se ao sistema e às criações próprias do titular; obras, marcas, títulos ou arquivos de terceiros pertencem a seus respectivos responsáveis. Ao carregar arquivos ou ROMs próprios no navegador, o usuário é responsável por sua origem e uso. Preferências e dados locais podem ficar salvos no próprio aparelho.</p>
+      <h4>Dispositivos e plataformas suportadas</h4>
+      <p>O acesso e a experiência podem variar conforme o aparelho, navegador e sistema operacional. Para versões web/PWA e aplicativos compatíveis, as referências mínimas são <strong>Android 9.0 ou superior</strong> e <strong>iOS 10.3.4 ou superior</strong> (incluindo aparelhos legados como iPad 4 e iPhone 5, dentro das limitações do navegador e do sistema de cada dispositivo). Em <strong>Smart TVs e TV Boxes</strong>, o funcionamento depende do suporte do navegador ou sistema da TV/Box e pode apresentar diferenças de controle, reprodução ou layout.</p>
+
+      <h4>Edição New Nintendo 3DS</h4>
+      <p>A versão para <strong>New Nintendo 3DS</strong> possui edição e regras próprias, adaptadas às limitações de hardware, tela, memória e navegador do console, não se confundindo com as versões mobile, web, TV/TV Box ou demais plataformas.</p>
+
+      <h4>Compras, downloads e ausência de bloqueio de recompra</h4>
+      <p>Quando aplicável, compras avulsas encaminham ao checkout externo (como Mercado Pago) e, após a aprovação do pagamento, direcionam para o link de download do respectivo conteúdo. O sistema não realiza bloqueio ou controle automático de compras repetidas, sendo permitido realizar novas compras caso o usuário deseje ou precise. A conclusão do download, o salvamento e a guarda do arquivo no próprio dispositivo são de responsabilidade do comprador, sem garantia de reenvio automático caso o arquivo seja perdido, apagado ou não salvo no momento da entrega.</p>
+
+      <h4>Reprodução, conexão e conteúdos de terceiros</h4>
+      <p>A reprodução de conteúdos hospedados ou incorporados de plataformas externas (como YouTube ou players/previews de terceiros) exige conexão ativa com a internet; o uso offline aplica-se à abertura da interface/lista local quando disponível ou a arquivos baixados diretamente no aparelho. O copyright aqui indicado refere-se ao sistema, às criações próprias e aos conteúdos refeitos com copyright do titular; obras, marcas, títulos ou arquivos de terceiros pertencem a seus respectivos responsáveis. Ao carregar arquivos ou ROMs próprios no navegador, o usuário é responsável por sua origem e uso. Preferências e dados locais podem ficar salvos no próprio aparelho.</p>
     </div>
 
     <div class="vc-modal-footer">
@@ -4081,6 +4103,40 @@ window.onload = () => {
   </div>
 </div>
 
+<script>
+(function () {
+  var openBtn = document.getElementById("openVcTerms");
+  var modal = document.getElementById("vcTermsModal");
+  var closeX = document.getElementById("closeVcTermsX");
+  var closeBtn = document.getElementById("closeVcTermsBtn");
+
+  if (!openBtn || !modal) return;
+
+  function openModal() {
+    modal.classList.add("is-open");
+  }
+
+  function closeModal() {
+    modal.classList.remove("is-open");
+  }
+
+  openBtn.addEventListener("click", openModal);
+  if (closeX) closeX.addEventListener("click", closeModal);
+  if (closeBtn) closeBtn.addEventListener("click", closeModal);
+
+  modal.addEventListener("click", function (e) {
+    if (e.target === modal) {
+      closeModal();
+    }
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && modal.classList.contains("is-open")) {
+      closeModal();
+    }
+  });
+})();
+</script>
 <script>
 (function initVcTermsModal() {
   const openBtn = document.getElementById('openVcTerms');
