@@ -2961,18 +2961,19 @@ window.onload = () => {
     <script>
 (function() {
     // =====================================================================
-    // CADASTRO MANUAL DOS PARCEIROS (Roleta 4)
-    // Adicione, edite ou remova quantos anunciantes quiser aqui!
+    // CADASTRO DOS ANÚNCIOS / PARCEIROS (ABA DE ANÚNCIO DO CARROSSEL)
+    // A Visual National fica aqui como item padrão/parceiro
     // =====================================================================
     const storeParceiros = [
         {
             titulo: "Visual National",
             meta: "Publicidade • Apoie o Plus+",
-            descricao: "estilo conforto e qualidade em todas as peças.",
+            descricao: "Estilo, conforto e qualidade em todas as peças.",
             imagem: "https://i.postimg.cc/dVLGLhCg/IMG-9654.jpg",
-            textoBotao: "Saiba Mais",
+            textoBotao: "Visitar Loja",
             icone: "fas fa-external-link-alt",
-            url: "https://reserva.ink/glvisualnational" // Link de redirecionamento do parceiro
+            url: "https://reserva.ink/glvisualnational",
+            usarRedeAnuncio: true
         },
         {
             titulo: "Loja de Eletrônicos Parceira",
@@ -2981,7 +2982,8 @@ window.onload = () => {
             imagem: "https://a.imagem.app/BC1RYX.jpeg",
             textoBotao: "Ver Ofertas",
             icone: "fas fa-shopping-cart",
-            url: "https://wa.me/5551999999999?text=Olá!%20Vim%20pelo%20Plus%2B%20e%20quero%20o%20desconto"
+            url: "https://wa.me/5551999999999?text=Ol%C3%A1!%20Vim%20pelo%20Plus%2B%20e%20quero%20o%20desconto",
+            usarRedeAnuncio: true
         },
         {
             titulo: "Açaí & Lanches Novo Hamburgo",
@@ -2990,9 +2992,64 @@ window.onload = () => {
             imagem: "https://i.postimg.cc/yN37MSRy/P-ster-das-assinaturas-Plus.jpg",
             textoBotao: "Pedir Agora",
             icone: "fab fa-whatsapp",
-            url: "https://wa.me/5551999999999?text=Olá!%20Quero%20pedir%20pelo%20anúncio%20do%20Plus%2B"
+            url: "https://wa.me/5551999999999?text=Ol%C3%A1!%20Quero%20pedir%20pelo%20an%C3%BAncio%20do%20Plus%2B",
+            usarRedeAnuncio: true
         }
     ];
+
+    let scriptsAdCarregados = false;
+
+    function isAndroidWebView() {
+        const params = new URLSearchParams(window.location.search);
+        return params.get('app') === 'android' || /PlusAppAndroid/i.test(navigator.userAgent);
+    }
+
+    function garantirSlotAnuncioNaAba(banner) {
+        let slotBox = banner.querySelector('#plus-carousel-ad-slot');
+        if (!slotBox) {
+            slotBox = document.createElement('div');
+            slotBox.id = 'plus-carousel-ad-slot';
+            slotBox.style.cssText = 'position:relative; z-index:22; margin-top:12px; padding:8px 12px; border-radius:12px; background:rgba(13,15,16,0.78); border:1px solid rgba(255,255,255,0.14); max-width:520px; display:none;';
+            slotBox.innerHTML = `
+                <small style="display:block; font-size:10px; letter-spacing:1.2px; text-transform:uppercase; color:#9aa0a6; margin-bottom:6px;">Patrocinado</small>
+                <div id="container-9fa17c44f1a00f42ddd2c50717caf57f"></div>
+                <div id="plus-carousel-ad-scripts"></div>
+            `;
+            const content = banner.querySelector('.hero-content');
+            if (content) content.appendChild(slotBox);
+            else banner.appendChild(slotBox);
+        }
+        return slotBox;
+    }
+
+    function ativarScriptsRedeNaAba(banner, mostrar) {
+        const slotBox = garantirSlotAnuncioNaAba(banner);
+        if (isAndroidWebView() || !mostrar) {
+            slotBox.style.display = 'none';
+            return;
+        }
+
+        slotBox.style.display = 'block';
+
+        if (!scriptsAdCarregados) {
+            scriptsAdCarregados = true;
+            const target = document.getElementById('plus-carousel-ad-scripts');
+            if (!target) return;
+
+            const s1 = document.createElement('script');
+            s1.setAttribute('data-cfasync', 'false');
+            s1.src = 'https://aarems.org/1/ca30b538e0a020e71edfc5ff9b33a6a7';
+
+            const s2 = document.createElement('script');
+            s2.async = true;
+            s2.fetchPriority = 'high';
+            s2.setAttribute('data-cfasync', 'false');
+            s2.src = 'https://bancadeltempoidea.org/21/9fa17c44f1a00f42ddd2c50717caf57f';
+
+            target.appendChild(s1);
+            target.appendChild(s2);
+        }
+    }
 
     function limparTitulo(texto) {
         if (!texto) return '';
@@ -3007,7 +3064,6 @@ window.onload = () => {
         const catalogo = (typeof movieData !== 'undefined' && movieData.length > 0) ? movieData : [];
         if (catalogo.length === 0) return;
 
-        // 1. Extrai todos os filmes da sua storeCatalog mantendo o preço de cada sessão
         let filmesLoja = [];
         if (typeof storeCatalog !== 'undefined' && Array.isArray(storeCatalog)) {
             storeCatalog.forEach(sessao => {
@@ -3022,31 +3078,31 @@ window.onload = () => {
             });
         }
 
-        // 2. Filtra o catálogo gratuito excluindo os IDs que estão na storeCatalog
         const idsPagos = new Set(filmesLoja.map(f => String(f.id)));
         const filmesGratis = catalogo.filter(m => !idsPagos.has(String(m.id)));
         const listaGratis = filmesGratis.length > 0 ? filmesGratis : catalogo;
 
-        // Sorteia 1 filme gratuito e 1 filme exclusivo da storeCatalog
         const filmeGratis = listaGratis[Math.floor(Math.random() * listaGratis.length)];
-        const filmeCompra = filmesLoja.length > 0 
-            ? filmesLoja[Math.floor(Math.random() * filmesLoja.length)] 
+        const filmeCompra = filmesLoja.length > 0
+            ? filmesLoja[Math.floor(Math.random() * filmesLoja.length)]
             : catalogo[0];
 
         const precoTexto = filmeCompra.precoSessao ? formatarPrecoBRL(filmeCompra.precoSessao) : 'R$ 19,99';
 
-        // Sorteia um parceiro aleatório da lista manual acima
-        const parceiroSorteado = storeParceiros.length > 0 ? storeParceiros[Math.floor(Math.random() * storeParceiros.length)] : {
-            titulo: "Oferta Especial Parceiro",
+        // Prioriza Visual National na 1ª exibição ou sorteia entre os parceiros
+        const parceiroSorteado = storeParceiros[0] || {
+            titulo: "Visual National",
             meta: "Publicidade • Apoie o Plus+",
-            descricao: "Conheça os produtos e novidades exclusivas dos nossos parceiros oficiais.",
-            imagem: "https://i.postimg.cc/XJ3Pgkwv/Plano-Mensal.jpg",
-            textoBotao: "Saiba Mais",
+            descricao: "Estilo, conforto e qualidade em todas as peças.",
+            imagem: "https://i.postimg.cc/dVLGLhCg/IMG-9654.jpg",
+            textoBotao: "Visitar Loja",
             icone: "fas fa-external-link-alt",
-            url: "https://mpago.la/2SRyqam"
+            url: "https://reserva.ink/glvisualnational",
+            usarRedeAnuncio: true
         };
 
-        // Ordem exata: 1º Catálogo Gratuito -> 2º Loja (storeCatalog) -> 3º Anuncie Aqui -> 4º Parceiro Sorteado
+        // 4 abas do carrossel:
+        // 0: Catálogo Gratuito | 1: Loja | 2: Anuncie Aqui | 3: Aba de Anúncio (Visual National + Rede de Anúncios)
         const slots = [
             {
                 tag: "DESTAQUE DO CATÁLOGO",
@@ -3057,7 +3113,8 @@ window.onload = () => {
                 textoBotao: "Assistir Agora",
                 icone: "fas fa-play",
                 tipo: "filme",
-                filmeId: filmeGratis.id
+                filmeId: filmeGratis.id,
+                isAdTab: false
             },
             {
                 tag: `LOJA DIGITAL • ${precoTexto}`,
@@ -3068,7 +3125,8 @@ window.onload = () => {
                 textoBotao: `Comprar por ${precoTexto}`,
                 icone: "fas fa-shopping-bag",
                 tipo: "link",
-                url: filmeCompra.checkoutUrl || "https://mpago.la/2qGqDpc"
+                url: filmeCompra.checkoutUrl || "https://mpago.la/2qGqDpc",
+                isAdTab: false
             },
             {
                 tag: "ESPAÇO DISPONÍVEL",
@@ -3079,10 +3137,11 @@ window.onload = () => {
                 textoBotao: "Anunciar Aqui",
                 icone: "fab fa-whatsapp",
                 tipo: "link",
-                url: "https://wa.me/5551999999999?text=Olá!%20Quero%20anunciar%20na%20roleta%20do%20Plus%2B"
+                url: "https://wa.me/5551999999999?text=Ol%C3%A1!%20Quero%20anunciar%20na%20roleta%20do%20Plus%2B",
+                isAdTab: false
             },
             {
-                tag: "PATROCINADOR OFICIAL",
+                tag: "ANÚNCIO • PATROCINADOR",
                 titulo: limparTitulo(parceiroSorteado.titulo),
                 meta: parceiroSorteado.meta,
                 descricao: parceiroSorteado.descricao,
@@ -3090,21 +3149,22 @@ window.onload = () => {
                 textoBotao: parceiroSorteado.textoBotao,
                 icone: parceiroSorteado.icone,
                 tipo: "link",
-                url: parceiroSorteado.url
+                url: parceiroSorteado.url,
+                isAdTab: true
             }
         ];
 
         const banner = document.querySelector('.hero-banner');
         if (!banner) return;
         banner.style.position = 'relative';
+        garantirSlotAnuncioNaAba(banner);
 
         let indice = 0;
         let timer = null;
 
-        // Controles de seta (Voltar / Avançar)
         if (!banner.querySelector('.roleta-prev')) {
             const btnStyle = 'position: absolute; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 50%; background: rgba(13, 15, 16, 0.75); border: 1px solid rgba(255,255,255,0.2); color: #fff; cursor: pointer; z-index: 25; display: flex; align-items: center; justify-content: center;';
-            
+
             const prev = document.createElement('button');
             prev.className = 'roleta-prev';
             prev.innerHTML = '<i class="fas fa-chevron-left"></i>';
@@ -3121,7 +3181,6 @@ window.onload = () => {
             banner.appendChild(next);
         }
 
-        // Bolinhas clicáveis
         if (!banner.querySelector('.roleta-dots')) {
             const dotsDiv = document.createElement('div');
             dotsDiv.className = 'roleta-dots';
@@ -3136,7 +3195,6 @@ window.onload = () => {
             banner.appendChild(dotsDiv);
         }
 
-        // Suporte a swipe (arrastar no toque)
         let touchStartX = 0;
         banner.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
         banner.addEventListener('touchend', (e) => {
@@ -3154,7 +3212,7 @@ window.onload = () => {
 
         function aplicarSlide(i) {
             const item = slots[i];
-            
+
             banner.style.backgroundImage = `linear-gradient(to top, #0d0f10 10%, rgba(13, 15, 16, 0.4) 60%, rgba(13, 15, 16, 0.8) 100%), url('${item.imagem}')`;
             banner.style.backgroundSize = 'cover';
             banner.style.backgroundPosition = 'center';
@@ -3186,6 +3244,8 @@ window.onload = () => {
                     }
                 };
             }
+
+            ativarScriptsRedeNaAba(banner, Boolean(item.isAdTab));
 
             const dots = banner.querySelectorAll('.roleta-dot');
             dots.forEach((d, idx) => {
