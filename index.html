@@ -4112,5 +4112,77 @@ window.onload = () => {
   });
 })();
 </script>
+    <script>
+(function () {
+  var ua = navigator.userAgent || "";
+
+  // 1. Deteccao simples de 3DS / New 3DS ou tela muito estreita
+  var is3DS = /Nintendo 3DS|New Nintendo 3DS/i.test(ua);
+  var isNarrow = (window.innerWidth || document.documentElement.clientWidth || 0) <= 480;
+
+  // 2. Deteccao de iOS antigo (ex.: iOS 10.3.4 no iPad 4 / iPhone 5)
+  var iosMatch = ua.match(/OS (\d+)[_.](\d+)(?:[_.](\d+))? like Mac OS X/i);
+  var iosMajor = iosMatch ? parseInt(iosMatch[1], 10) : null;
+  var iosMinor = iosMatch ? parseInt(iosMatch[2], 10) : 0;
+  var isOldIOS = iosMajor !== null && (iosMajor < 12 || (iosMajor === 10 && iosMinor <= 3));
+
+  function addClass(el, cls) {
+    if (!el || !cls) return;
+    if (el.classList) {
+      el.classList.add(cls);
+    } else if ((" " + el.className + " ").indexOf(" " + cls + " ") === -1) {
+      el.className += (el.className ? " " : "") + cls;
+    }
+  }
+
+  function injectStyle(id, cssText) {
+    if (document.getElementById(id)) return;
+    var style = document.createElement("style");
+    style.id = id;
+    style.type = "text/css";
+    if (style.styleSheet) {
+      style.styleSheet.cssText = cssText;
+    } else {
+      style.appendChild(document.createTextNode(cssText));
+    }
+    var head = document.getElementsByTagName("head")[0] || document.documentElement;
+    head.appendChild(style);
+  }
+
+  // Ajuste para New 3DS / tela estreita: enxuga efeitos e encaixa cards/imagens sem esconder
+  if (is3DS || isNarrow) {
+    addClass(document.documentElement, "plus-3ds-mode");
+    injectStyle("plus-3ds-compat-css", [
+      ".plus-3ds-mode, .plus-3ds-mode body { max-width: 100%; overflow-x: hidden; }",
+      ".plus-3ds-mode * { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; animation: none !important; transition: none !important; }",
+      ".plus-3ds-mode img { display: block; max-width: 100%; height: auto; opacity: 1 !important; visibility: visible !important; }",
+      ".plus-3ds-mode .grid, .plus-3ds-mode .row, .plus-3ds-mode .carousel, .plus-3ds-mode [class*='grid'], .plus-3ds-mode [class*='row'] { display: block !important; width: 100% !important; }",
+      ".plus-3ds-mode .card, .plus-3ds-mode .item, .plus-3ds-mode [class*='card'] { width: 100% !important; max-width: 100% !important; margin: 0 0 10px 0 !important; box-sizing: border-box !important; }"
+    ].join("\n"));
+  }
+
+  // Ajuste para iOS 10.3.4 / iPhone 5 / iPad 4+: altura segura, rolagem fluida e sem efeitos pesados
+  if (isOldIOS) {
+    addClass(document.documentElement, "plus-ios10-mode");
+    injectStyle("plus-ios10-compat-css", [
+      ".plus-ios10-mode body { -webkit-overflow-scrolling: touch; -webkit-text-size-adjust: 100%; }",
+      ".plus-ios10-mode * { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }",
+      ".plus-ios10-mode [style*='100dvh'], .plus-ios10-mode [style*='100vh'] { min-height: 100%; }"
+    ].join("\n"));
+
+    var setLegacyHeight = function () {
+      var h = window.innerHeight || document.documentElement.clientHeight;
+      if (h) {
+        document.documentElement.style.setProperty("--app-h", h + "px");
+      }
+    };
+    setLegacyHeight();
+    if (window.addEventListener) {
+      window.addEventListener("resize", setLegacyHeight, false);
+      window.addEventListener("orientationchange", setLegacyHeight, false);
+    }
+  }
+})();
+</script>
 </body>
 </html>
