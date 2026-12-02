@@ -3919,5 +3919,198 @@ window.onload = () => {
     }
 })();
 </script>
+    <!-- =====================================================================
+     RODAPÉ COM COPYRIGHT + MODAL DE TERMOS E CONDIÇÕES
+     ===================================================================== -->
+<style>
+  .vc-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 16px 20px;
+    margin-top: 28px;
+    color: #9ba9a1;
+    font-size: 12px;
+    font-family: Inter, system-ui, -apple-system, sans-serif;
+  }
+
+  .vc-footer-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .vc-terms-link {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: #56e39b;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  .vc-terms-link:hover {
+    opacity: 0.85;
+  }
+
+  .vc-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.78);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    z-index: 100000;
+  }
+
+  .vc-modal-backdrop.is-open {
+    display: flex;
+  }
+
+  .vc-modal-box {
+    width: 100%;
+    max-width: 640px;
+    max-height: 82dvh;
+    background: #111815;
+    color: #f4f8f5;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 18px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .vc-modal-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .vc-modal-header h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+  }
+
+  .vc-modal-close {
+    background: #1a2520;
+    color: #f4f8f5;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .vc-modal-body {
+    padding: 18px 20px;
+    overflow-y: auto;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #c8d5cd;
+  }
+
+  .vc-modal-body h4 {
+    margin: 14px 0 6px;
+    font-size: 13px;
+    color: #ffffff;
+  }
+
+  .vc-modal-body h4:first-child {
+    margin-top: 0;
+  }
+
+  .vc-modal-footer {
+    padding: 14px 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .vc-modal-ok {
+    background: #56e39b;
+    color: #07140d;
+    border: 0;
+    border-radius: 999px;
+    padding: 9px 18px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+</style>
+
+<footer class="vc-footer">
+  <div class="vc-footer-inner">
+    <span>Copyright © Gabriel Lucas · Visual Corporation</span>
+    <button type="button" class="vc-terms-link" id="openVcTerms">Termos e condições</button>
+  </div>
+</footer>
+
+<div class="vc-modal-backdrop" id="vcTermsModal" role="dialog" aria-modal="true" aria-labelledby="vcTermsTitle">
+  <div class="vc-modal-box">
+    <div class="vc-modal-header">
+      <h3 id="vcTermsTitle">Termos e condições — Visual Corporation</h3>
+      <button type="button" class="vc-modal-close" id="closeVcTermsX">✕ Fechar</button>
+    </div>
+
+    <div class="vc-modal-body">
+      <h4>Copyright e propriedade intelectual</h4>
+      <p>Copyright © Gabriel Lucas. Todos os direitos reservados. O código-fonte, layout, identidade visual, estrutura e ferramentas desenvolvidas para este projeto e para as iniciativas da Visual Corporation são protegidos pela legislação de direitos autorais. É proibida a cópia, redistribuição, engenharia reversa ou reutilização não autorizada do software e da interface.</p>
+
+      <h4>Ecossistema de apps, jogos e lojas</h4>
+      <p>Este ambiente faz parte do conjunto de projetos da Visual Corporation (abrangendo aplicativos, jogos, lojas e iniciativas como Plus+ / GL+, Game+ e Visual National). Cada módulo pode ter regras próprias de disponibilidade, navegação, compras ou uso.</p>
+
+      <h4>Conteúdos de terceiros e uso responsável</h4>
+      <p>O copyright aqui indicado refere-se ao sistema e às criações próprias do titular; obras, marcas, títulos ou arquivos de terceiros pertencem a seus respectivos responsáveis. Ao carregar arquivos ou ROMs próprios no navegador, o usuário é responsável por sua origem e uso. Preferências e dados locais podem ficar salvos no próprio aparelho.</p>
+    </div>
+
+    <div class="vc-modal-footer">
+      <button type="button" class="vc-modal-ok" id="closeVcTermsBtn">Entendi e sair</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function initVcTermsModal() {
+  const openBtn = document.getElementById('openVcTerms');
+  const modal = document.getElementById('vcTermsModal');
+  const closeX = document.getElementById('closeVcTermsX');
+  const closeOk = document.getElementById('closeVcTermsBtn');
+  if (!openBtn || !modal) return;
+
+  function openModal() {
+    modal.classList.add('is-open');
+  }
+
+  function closeModal() {
+    modal.classList.remove('is-open');
+  }
+
+  openBtn.addEventListener('click', openModal);
+  if (closeX) closeX.addEventListener('click', closeModal);
+  if (closeOk) closeOk.addEventListener('click', closeModal);
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+      closeModal();
+    }
+  });
+})();
+</script>
 </body>
 </html>
